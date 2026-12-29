@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shubham &amp; Pooja</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Marcellus&display=swap">
+<style>
+:root{--bg:#4a0d24;--bg2:#7a1634;--ink:#fff1d6;--gold:#f2b632}
+[data-theme="lotus"]{--bg:#fde7ea;--bg2:#f8c9d3;--ink:#541f35;--gold:#a8456b}
+[data-theme="peacock"]{--bg:#04303a;--bg2:#0b5563;--ink:#effbf6;--gold:#e5c25a}
+*{box-sizing:border-box}
+body{margin:0;font-family:Marcellus,Georgia,serif;color:var(--ink);background:radial-gradient(circle at 50% 20%,var(--bg2),var(--bg) 70%) fixed;text-align:center;font-size:19px;line-height:1.6}
+.toran{display:flex;justify-content:space-between;overflow:hidden;height:110px}
+.toran i{width:22px;flex:none;background:radial-gradient(circle,#ffb300 0 7px,#ef6c00 8px 10px,transparent 11px) 0 0/22px 22px repeat-y;animation:sway 3s ease-in-out infinite alternate;transform-origin:top}
+@keyframes sway{to{transform:rotate(5deg)}}
+section{min-height:80vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:30px 20px}
+h1,h2{font-family:'Great Vibes',cursive;font-weight:400;margin:10px;line-height:1.2}
+h1{font-size:clamp(64px,15vw,130px);color:var(--gold)}
+h2{font-size:52px}
+p{max-width:560px}
+button{font:inherit;color:var(--ink);background:transparent;border:1px solid var(--gold);border-radius:30px;padding:10px 20px;margin:5px;cursor:pointer}
+button.on,.big{background:var(--gold);color:var(--bg)}
+#gate{position:fixed;inset:0;z-index:5;display:flex}
+.door{flex:1;background:var(--bg);border:8px double var(--gold);transition:transform 1.6s ease}
+#gate.open{pointer-events:none;visibility:hidden;transition:visibility 0s 1.6s}
+#gate.open .door:first-child{transform:translateX(-101%)}
+#gate.open .door:nth-child(2){transform:translateX(101%)}
+#enter{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:200px;height:200px;border-radius:50%;font-size:22px}
+#gate.open #enter{display:none}
+.petal{position:fixed;top:-20px;width:14px;height:18px;border-radius:80% 0 80% 0;background:var(--gold);opacity:.7;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(60px,110vh) rotate(500deg)}}
+#bar{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--gold);padding:8px;font-size:15px;z-index:2}
+#bar button{padding:6px 12px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.petal{display:none}}
+</style>
+</head>
+<body>
+<div id="gate"><div class="door"></div><div class="door"></div><button id="enter" class="big">Tap to open<br>your invitation to joy</button></div>
+<div class="toran" id="toran"></div>
+<section>
+  <p>Happy wedding</p>
+  <h1>Shubham<br>&amp; Pooja</h1>
+  <p>30 December 2026</p>
+</section>
+<section>
+  <h2>Dear Bhaiya</h2>
+  <p>You have been an elder brother to me. Today I am so happy to see you begin a new journey. May it be filled with love, laughter and togetherness.</p>
+  <p>Pooja bhabhi, welcome. May your home always be full of joy.</p>
+</section>
+<section>
+  <h2>A blessing for you both</h2>
+  <p id="wish" aria-live="polite">Tap the button to open a blessing.</p>
+  <button id="bless">Shower a blessing</button>
+  <p>With love and respect,<br>Madhukar</p>
+</section>
+<div id="bar">
+  <div id="themes"><button data-v="" class="on">Marigold</button><button data-v="lotus">Lotus</button><button data-v="peacock">Peacock</button></div>
+  <div id="music"><button data-v="canon">Canon in D</button><button data-v="bridal">Bridal Chorus</button><button data-v="joy">Ode to Joy</button><button data-v="mine">Our song</button><button data-v="off">Mute</button></div>
+</div>
+<audio id="song" src="song.mp3" loop preload="none"></audio>
+<script>
+const $=s=>document.querySelector(s);
+for(let i=0;i<16;i++){const t=document.createElement('i');t.style.height=(i%2?66:105)+'px';t.style.animationDelay=(i*.15)+'s';$('#toran').append(t)}
+function petal(){const p=document.createElement('div');p.className='petal';p.style.left=Math.random()*100+'vw';p.style.animationDuration=5+Math.random()*5+'s';document.body.append(p);setTimeout(()=>p.remove(),10000)}
+/* notes are [pitch, beats]; all three melodies are public domain compositions */
+const seq=a=>a.split(' ').map(x=>x.split(':').map(Number));
+const T={
+ canon:{beat:.55,n:seq('78:2 76:2 74:2 73:2 71:2 69:2 71:2 73:2 74:1 78:1 81:1 79:1 78:1 74:1 78:1 76:1 74:1 71:1 74:1 81:1 79:1 83:1 81:1 79:1'),bass:[50,45,47,42,43,38,43,45],len:2},
+ bridal:{beat:.65,n:seq('67:1 72:.75 72:.25 72:2 67:1 74:.75 71:.25 72:2 67:1 72:.75 77:.25 77:1 76:1 74:.75 72:.25 71:1 72:.75 74:.25 74:2'),bass:[48,43,48,41,43],len:4},
+ joy:{beat:.5,n:seq('76:1 76:1 77:1 79:1 79:1 77:1 76:1 74:1 72:1 72:1 74:1 76:1 76:1.5 74:.5 74:2 76:1 76:1 77:1 79:1 79:1 77:1 76:1 74:1 72:1 72:1 74:1 76:1 74:1.5 72:.5 72:2'),bass:[48,43,48,43],len:4}
+};
+let ctx,out,timer;
+function tone(m,at,dur,vol,type){const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=440*2**((m-69)/12);g.gain.setValueAtTime(.001,at);g.gain.exponentialRampToValueAtTime(vol,at+.05);g.gain.exponentialRampToValueAtTime(.001,at+dur);o.connect(g);g.connect(out);o.start(at);o.stop(at+dur+.05)}
+function play(name){
+ clearTimeout(timer);$('#song').pause();if(out){out.disconnect();out=null}
+ document.querySelectorAll('#music button').forEach(b=>b.classList.toggle('on',b.dataset.v===name));
+ if(name==='mine'){$('#song').play().catch(()=>{alert('Add a file named song.mp3 to the repository first.');play('canon')});return}
+ const t=T[name];if(!t)return;
+ ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume();
+ out=ctx.createGain();out.connect(ctx.destination);
+ (function loop(){
+  const start=ctx.currentTime+.1;let beats=0;
+  for(const [m,d] of t.n){const at=start+beats*t.beat;tone(m,at,d*t.beat*1.4,.14,'triangle');tone(m+12,at,d*t.beat,.025,'sine');beats+=d}
+  for(let b=0,i=0;b<beats;b+=t.len,i++){const r=t.bass[i%t.bass.length];[r,r+7,r+12].forEach(m=>tone(m,start+b*t.beat,t.len*t.beat*1.1,.045,'sine'))}
+  timer=setTimeout(loop,beats*t.beat*1000);
+ })();
+}
+$('#enter').onclick=()=>{$('#gate').classList.add('open');play('canon');setInterval(petal,450)};
+$('#music').onclick=e=>{if(e.target.dataset.v)play(e.target.dataset.v)};
+$('#themes').onclick=e=>{const v=e.target.dataset.v;if(v===undefined)return;document.documentElement.dataset.theme=v;document.querySelectorAll('#themes button').forEach(b=>b.classList.toggle('on',b===e.target))};
+const W=['May your love grow deeper with every year.','May your home be rich in laughter and peace.','May you always be each other’s best friend.','May every dream you share come true.'];
+let n=0;$('#bless').onclick=()=>{$('#wish').textContent=W[n++%W.length];for(let i=0;i<30;i++)setTimeout(petal,i*40)};
+</script>
+</body>
+</html>
