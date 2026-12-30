@@ -32,6 +32,8 @@ button.on,.big{background:var(--gold);color:var(--bg)}
 @keyframes fall{to{transform:translate(60px,110vh) rotate(500deg)}}
 #bar{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--gold);padding:8px;font-size:15px;z-index:2}
 #bar button{padding:6px 12px}
+#cue{position:absolute;left:0;right:0;bottom:100%;color:var(--gold);pointer-events:none;animation:nudge 1s ease-in-out infinite alternate}
+@keyframes nudge{to{transform:translateY(-8px)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.petal{display:none}}
 </style>
 </head>
@@ -44,9 +46,9 @@ button.on,.big{background:var(--gold);color:var(--bg)}
   <p>30 December 2026</p>
 </section>
 <section>
-  <h2>Dear Bhaiya</h2>
-  <p>You have been an elder brother to me. Today I am so happy to see you begin a new journey. May it be filled with love, laughter and togetherness.</p>
-  <p>Pooja bhabhi, welcome. May your home always be full of joy.</p>
+  <h2>Bhaiya and Pooja vahini</h2>
+  <p>Today two stories become one. May you find comfort in each other on quiet days and reasons to celebrate on all the others.</p>
+  <p>Vahini, welcome to our family of hearts. Bhaiya, the best chapter starts now.</p>
 </section>
 <section>
   <h2>A blessing for you both</h2>
@@ -55,8 +57,9 @@ button.on,.big{background:var(--gold);color:var(--bg)}
   <p>With love and respect,<br>Madhukar</p>
 </section>
 <div id="bar">
+  <div id="cue">Scroll down for your wishes<br>▼</div>
   <div id="themes"><button data-v="" class="on">Marigold</button><button data-v="lotus">Lotus</button><button data-v="peacock">Peacock</button></div>
-  <div id="music"><button data-v="canon">Canon in D</button><button data-v="bridal">Bridal Chorus</button><button data-v="joy">Ode to Joy</button><button data-v="mine">Our song</button><button data-v="off">Mute</button></div>
+  <div id="music"><button data-v="canon">Canon in D</button><button data-v="bridal">Bridal Chorus</button><button data-v="joy">Ode to Joy</button><button data-v="mine">Marathi song</button><button data-v="off">Mute</button></div>
 </div>
 <audio id="song" src="song.mp3" loop preload="none"></audio>
 <script>
@@ -89,6 +92,7 @@ function play(name){
 $('#enter').onclick=()=>{$('#gate').classList.add('open');play('canon');setInterval(petal,450)};
 $('#music').onclick=e=>{if(e.target.dataset.v)play(e.target.dataset.v)};
 $('#themes').onclick=e=>{const v=e.target.dataset.v;if(v===undefined)return;document.documentElement.dataset.theme=v;document.querySelectorAll('#themes button').forEach(b=>b.classList.toggle('on',b===e.target))};
+addEventListener('scroll',()=>{$('#cue').hidden=innerHeight+scrollY>=document.body.scrollHeight-80});
 const W=['May your love grow deeper with every year.','May your home be rich in laughter and peace.','May you always be each other’s best friend.','May every dream you share come true.'];
 let n=0;$('#bless').onclick=()=>{$('#wish').textContent=W[n++%W.length];for(let i=0;i<30;i++)setTimeout(petal,i*40)};
 </script>
