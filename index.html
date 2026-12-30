@@ -89,10 +89,13 @@ function play(name){
   timer=setTimeout(loop,beats*t.beat*1000);
  })();
 }
-$('#enter').onclick=()=>{$('#gate').classList.add('open');play('canon');setInterval(petal,450)};
+history.scrollRestoration='manual';
+document.body.style.overflow='hidden';
+addEventListener('pageshow',()=>scrollTo(0,0));
+$('#enter').onclick=()=>{scrollTo(0,0);document.body.style.overflow='';$('#gate').classList.add('open');play('canon');setInterval(petal,450)};
 $('#music').onclick=e=>{if(e.target.dataset.v)play(e.target.dataset.v)};
 $('#themes').onclick=e=>{const v=e.target.dataset.v;if(v===undefined)return;document.documentElement.dataset.theme=v;document.querySelectorAll('#themes button').forEach(b=>b.classList.toggle('on',b===e.target))};
-addEventListener('scroll',()=>{$('#cue').hidden=innerHeight+scrollY>=document.body.scrollHeight-80});
+addEventListener('scroll',()=>{$('#cue').hidden=scrollY>40});
 const W=['May your love grow deeper with every year.','May your home be rich in laughter and peace.','May you always be each other’s best friend.','May every dream you share come true.'];
 let n=0;$('#bless').onclick=()=>{$('#wish').textContent=W[n++%W.length];for(let i=0;i<30;i++)setTimeout(petal,i*40)};
 </script>
